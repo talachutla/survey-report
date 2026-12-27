@@ -1,0 +1,10 @@
+output/*
+!output/.gitkeep
+.Rhistory
+.RData
+.Rproj.user
+.idea/
+.DS_Store
+# survey responses incl. screenshot links: not published
+data/Screentime_sleep_dataset_with_dashboard.xlsx
+*.swp

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#f7f3ec;--card:#fff;--ink:#12302b;--mute:#4d6560;--line:#ddd6c6;--accent:#007a63;--tint:#c9e6e0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1614;--card:#18211e;--ink:#e6efec;--mute:#9bb0aa;--line:#2f3d39;--accent:#3fbf9f;--tint:#1d4a41}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.45}
+main{max-width:1100px;margin:0 auto;padding:16px}
+a{color:var(--accent)}
+.kicker{color:var(--accent);letter-spacing:.12em;text-transform:uppercase;font-size:.85em;font-weight:600;margin:0}
+h1{margin:.1em 0 .2em;font-size:2em}
+h2{font-size:1.2em;margin:1.8em 0 .5em;padding-bottom:.2em;border-bottom:1px solid var(--line)}
+h3{font-size:.95em;margin:1.2em 0 .4em}
+.sub{color:var(--mute);margin:0 0 1em}.note{color:var(--mute);font-size:.85em}
+.nav{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 8px;font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px}
+.ctl select{padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:1em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.kpi .v{font-size:1.9em;font-weight:700;color:var(--accent)}.kpi .l{font-weight:600}.kpi .n{color:var(--mute);font-size:.85em}
+img{max-width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid var(--line)}
+figure{margin:0 0 12px}figcaption{color:var(--mute);font-size:.85em;margin-top:4px}
+.story{border-left:4px solid var(--accent)}.story p{margin:.5em 0}
+table{border-collapse:collapse;width:100%;font-size:.8em}
+th,td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.tblwrap{overflow-x:auto}
+.selbtn{font-size:.9em;padding:1px 8px;border:1px solid #2b6cb0;background:#fff;color:#2b6cb0;border-radius:10px;cursor:pointer}.selbtn:hover{background:#2b6cb0;color:#fff}
+pre{background:var(--card);border:1px solid var(--line);padding:1em;overflow-x:auto;font-size:.8em}
+.callout{background:var(--tint);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:10px 0;color:var(--ink)}
+.legend3d{margin:8px 0;font-size:.85em}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 12px;vertical-align:-1px}
+#three3d,.c3{position:relative;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;color:#12302b}
+#three3d{height:560px}.c3{height:340px}
+#three3d canvas,.c3 canvas{display:block;width:100%;height:100%}
+#three3d::after,.c3::after{content:attr(data-msg);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#4d6560;pointer-events:none}
+.brush3d{position:absolute;top:8px;left:8px;z-index:3;background:#fff;border:1px solid #007a63;color:#007a63;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+.tip3d,.ptip{position:absolute;display:none;pointer-events:none;background:#fff;border:1px solid #007a63;border-radius:6px;padding:6px 8px;font-size:12px;color:#12302b;max-width:190px;z-index:5}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:14px;position:relative}
+.pcard{background:#fff;color:#12302b;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.pcard h4{margin:0 0 2px;color:#007a63}
+.pcard svg{width:100%;height:auto;display:block}.pcard .legend3d{line-height:1.7;margin:6px 0 0}.pcard .legend3d .dot{margin-left:0}.pcard .note{color:#4d6560}.pcard .cap{color:#4d6560;font-size:.82em;margin:4px 0 0}
+.pcard text.ax{font-size:12.5px;fill:#4d6560}.pcard text.readout{font-size:12.5px;fill:#12302b;font-weight:600}
+[hidden]{display:none!important}
+</style></head>
+<body><main>
+__BODY__
+<script>
+// Everything on this page was produced by R. This only switches between the pre-rendered views.
+document.querySelectorAll('select[data-target]').forEach(function(sel){
+  var show = function(){ document.querySelectorAll('.' + sel.dataset.target).forEach(function(b){ b.hidden = b.dataset.key !== sel.value; }); };
+  sel.onchange = show; show();
+});
+</script>
+</main></body></html>
